@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ==========================================================================
+     RJS — REAL JERSEY STORE
+     ==========================================================================
+     FILES IN THIS FOLDER
+       index.html  (this file) — page structure + SEO tags + footer text
+       styles.css              — all colors, fonts, layout & responsive rules
+       app.js                  — products, menus, page content & interactions
+
+     QUICK EDIT GUIDE
+       • Change products / prices / menus  → app.js  (Section 1, top of file)
+       • Change colors / fonts             → styles.css (:root block, top)
+       • Change SEO text / footer links    → right here in this file
+     ========================================================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ====================== SEO — EDIT THESE ======================
+     Title: keep it 50–60 characters. Description: 150–160 characters. -->
+<title>RJS Real Jersey Store — Authentic Football Jerseys &amp; Kits</title>
+<meta name="description" content="Shop authentic club &amp; country football jerseys at RJS — new 26/27 kits, retro classics and concept designs. Verified authenticity. Free shipping over $80.">
+<meta name="keywords" content="football jerseys, soccer kits, retro jerseys, club jerseys, country jerseys, authentic football shirts">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B0B0C">
+
+<!-- Canonical URL — REPLACE with your real domain when you launch -->
+<link rel="canonical" href="https://www.realjerseystore.com/">
+
+<!-- Open Graph (how the site looks when shared on WhatsApp/Facebook/etc.)
+     og:image — REPLACE with a real 1200x630 image URL when you have one -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RJS — Real Jersey Store">
+<meta property="og:title" content="RJS Real Jersey Store — Authentic Football Jerseys & Kits">
+<meta property="og:description" content="New 26/27 kits, retro classics and concept designs. Verified authenticity, free worldwide shipping over $80.">
+<meta property="og:url" content="https://www.realjerseystore.com/">
+<meta property="og:image" content="https://www.realjerseystore.com/og-image.jpg">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RJS Real Jersey Store — Authentic Football Jerseys & Kits">
+<meta name="twitter:description" content="New 26/27 kits, retro classics and concept designs. Verified authenticity, free worldwide shipping over $80.">
+<meta name="twitter:image" content="https://www.realjerseystore.com/og-image.jpg">
+
+<!-- Favicon (simple RJS mark — swap for a real .ico/.png file later) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0B0C'/%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='none' stroke='%23D94F30' stroke-width='2.5'/%3E%3Ctext x='16' y='21' font-family='Arial Black,Arial' font-size='10' font-weight='900' fill='%23F5F4F2' text-anchor='middle'%3ERJS%3C/text%3E%3C/svg%3E">
+
+<!-- Structured data for Google rich results — UPDATE url when you launch -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "RJS — Real Jersey Store",
+  "description": "Authentic club and country football jerseys: new 26/27 season kits, retro classics, concept designs and ladies fits. Verified authenticity on every shirt.",
+  "url": "https://www.realjerseystore.com/",
+  "slogan": "Built for collectors. Trusted by fans."
+}
+</script>
+
+<!-- Fonts: 'Anton' for headlines, 'Work Sans' for body text.
+     To change fonts, swap the families here AND in styles.css :root -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Site styles -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====================== SCROLLING ANNOUNCEMENT BAR ======================
+     The messages are set in app.js → marqueeItems -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ====================== HEADER / NAVIGATION ======================
+     Menu links are set in app.js → navItems -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <!-- Logo (click = back to home) -->
+      <a class="logo" href="#/home" aria-label="RJS — Real Jersey Store home">
+        <div class="logo-mark"><span>RJS</span></div>
+        <span class="rjs-wordmark">REAL JERSEY STORE</span>
+      </a>
+      <!-- Desktop menu links (filled by app.js) -->
+      <nav class="rjs-desktop-nav" id="desktopNav" aria-label="Main navigation"></nav>
+    </div>
+
+    <!-- Search bar (desktop only) -->
+    <div class="rjs-searchbar">
+      <div class="search-glyph"></div>
+      <input placeholder="Search jerseys, clubs, countries..." aria-label="Search products">
+    </div>
+
+    <!-- Icons: search (mobile) / account / cart / hamburger (mobile) -->
+    <div class="nav-icons">
+      <div class="rjs-search-icon" role="button" aria-label="Search"></div>
+      <div class="account-icon" role="button" aria-label="Account">
+        <div class="account-head"></div>
+        <div class="account-body"></div>
+      </div>
+      <div class="cart-icon" role="button" aria-label="Cart, 2 items">
+        <div class="cart-bag"></div>
+        <div class="cart-badge">2</div>
+      </div>
+      <div class="rjs-hamburger" id="hamburger" role="button" aria-label="Open menu">
+        <div></div><div></div><div></div>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile slide-down menu (filled by app.js, opens via hamburger) -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation"></nav>
+</header>
+
+<!-- ====================== PAGE CONTENT ======================
+     app.js renders the current screen (home / category / product / flash)
+     into this element. Edit page content in app.js → Section 4. -->
+<main id="app">
+  <!-- Fallback content for visitors (and search engines) without JavaScript -->
+  <noscript>
+    <div style="max-width: 720px; margin: 60px auto; padding: 0 20px; text-align: center;">
+      <h1>RJS — Real Jersey Store</h1>
+      <p>Authentic club and country football jerseys: new 26/27 season kits, retro classics, concept designs and ladies fits. Verified authenticity on every shirt, free worldwide shipping over $80.</p>
+      <p>This store needs JavaScript enabled to browse products — please enable it in your browser.</p>
+    </div>
+  </noscript>
+</main>
+
+<!-- ====================== FOOTER — EDIT LINKS & TEXT HERE ====================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">RJS</div>
+      <p>The global destination for authentic and concept football jerseys.</p>
+    </div>
+    <nav aria-label="Shop links">
+      <div class="footer-col-title">Shop</div>
+      <div class="footer-links">
+        <a class="footer-link" href="#/category">Country Jerseys</a>
+        <a class="footer-link" href="#/category">Retro Jerseys</a>
+        <a class="footer-link" href="#/category">26/27 Club Jerseys</a>
+        <a class="footer-link" href="#/category">Concept Jerseys</a>
+      </div>
+    </nav>
+    <nav aria-label="Support links">
+      <div class="footer-col-title">Support</div>
+      <div class="footer-links">
+        <!-- These point nowhere yet — add real pages/URLs when ready -->
+        <a class="footer-link" href="#/home">Track Order</a>
+        <a class="footer-link" href="#/home">Size Guide</a>
+        <a class="footer-link" href="#/home">Returns &amp; Exchanges</a>
+        <a class="footer-link" href="#/home">Contact Us</a>
+      </div>
+    </nav>
+    <nav aria-label="Company links">
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a class="footer-link" href="#/home">Our Story</a>
+        <a class="footer-link" href="#/home">Authenticity Promise</a>
+        <a class="footer-link" href="#/home">Careers</a>
+        <a class="footer-link" href="#/home">Press</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 RJS — Real Jersey Store. All rights reserved.</span>
+    <span>Not affiliated with any football club or federation.</span>
+  </div>
+</footer>
+
+<!-- ====================== MOBILE BOTTOM TAB BAR ======================
+     Tabs are set in app.js → bottomTabs. Hidden on desktop. -->
+<nav class="rjs-bottom-nav" id="bottomNav" aria-label="Mobile tab bar"></nav>
+<div class="rjs-bottom-nav-spacer"></div>
+
+<!-- All page logic, products and content -->
+<script src="app.js"></script>
+</body>
+</html>
